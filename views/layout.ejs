@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OfficeHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+
+    <header class="navbar">
+      <a href="/" class="logo">
+        <img src="/images/Officehub-logo.svg" alt="OfficeHub" />
+      </a>
+
+      <nav>
+        <% if (!currentUser) { %>
+          <a href="/auth/register">Register</a>
+          <a href="/auth/login">Login</a>
+        <% } else { %>
+          <a href="/departments-ui">Departments</a>
+          <a href="/employees-ui">Employees</a>
+          <a href="/auth/logout">Logout</a>
+        <% } %>
+      </nav>
+    </header>
+
+    <main class="container">
+      <%- body %>
+    </main>
+
+  </body>
+</html>

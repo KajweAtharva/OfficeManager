@@ -1,0 +1,27 @@
+<h1>Edit Department</h1>
+
+<form method="POST" action="/departments/<%= department._id %>?_method=PUT">
+  <div>
+    <label>Name</label><br />
+    <input
+      type="text"
+      name="name"
+      value="<%= department.name %>"
+      required
+    />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Description</label><br />
+    <textarea name="description"><%= department.description %></textarea>
+  </div>
+
+  <br />
+
+  <button type="submit">Update Department</button>
+</form>
+
+<br />
+<a href="/departments-ui">← Back to Departments</a>

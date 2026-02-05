@@ -1,0 +1,134 @@
+<h1>Add Employee</h1>
+
+<form method="POST" action="/employees">
+  <div>
+    <label>Name</label><br />
+    <input type="text" name="name" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Email</label><br />
+    <input type="email" name="email" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Job Title</label><br />
+    <input type="text" name="jobTitle" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Department</label><br />
+    <select name="department" required>
+      <% departments.forEach(dept => { %>
+        <option value="<%= dept._id %>"><%= dept.name %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <br />
+
+  <div>
+    <label>Supervisor (optional)</label><br />
+    <select name="supervisor">
+      <option value="">None</option>
+      <% employees.forEach(emp => { %>
+        <option value="<%= emp._id %>"><%= emp.name %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <br />
+
+  <label>Country</label>
+    <select id="country" name="country" required>
+    <option value="">Select country</option>
+    </select>
+
+    <label>State</label>
+    <select id="state" name="state" required>
+    <option value="">Select state</option>
+    </select>
+
+    <label>City</label>
+    <select id="city" name="city" required>
+    <option value="">Select city</option>
+    </select>
+
+
+  <br />
+
+  <button type="submit">Create Employee</button>
+</form>
+
+<br />
+<a href="/employees-ui">← Back to Employees</a>
+
+
+<script>
+  const countrySelect = document.getElementById("country");
+  const stateSelect = document.getElementById("state");
+  const citySelect = document.getElementById("city");
+
+  // Load countries
+  fetch("https://countriesnow.space/api/v0.1/countries/positions")
+    .then(res => res.json())
+    .then(data => {
+      data.data.forEach(country => {
+        const option = document.createElement("option");
+        option.value = country.name;
+        option.textContent = country.name;
+        countrySelect.appendChild(option);
+      });
+    });
+
+  // Load states on country change
+  countrySelect.addEventListener("change", () => {
+    stateSelect.innerHTML = '<option value="">Select state</option>';
+    citySelect.innerHTML = '<option value="">Select city</option>';
+
+    fetch("https://countriesnow.space/api/v0.1/countries/states", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ country: countrySelect.value }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        data.data.states.forEach(state => {
+          const option = document.createElement("option");
+          option.value = state.name;
+          option.textContent = state.name;
+          stateSelect.appendChild(option);
+        });
+      });
+  });
+
+  // Load cities on state change
+  stateSelect.addEventListener("change", () => {
+    citySelect.innerHTML = '<option value="">Select city</option>';
+
+    fetch("https://countriesnow.space/api/v0.1/countries/state/cities", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        country: countrySelect.value,
+        state: stateSelect.value,
+      }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        data.data.forEach(city => {
+          const option = document.createElement("option");
+          option.value = city;
+          option.textContent = city;
+          citySelect.appendChild(option);
+        });
+      });
+  });
+</script>
+

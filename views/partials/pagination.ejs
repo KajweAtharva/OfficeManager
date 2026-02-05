@@ -1,0 +1,25 @@
+<% if (totalPages > 1) { %>
+  <div class="pagination">
+    <% if (page > 1) { %>
+      <a
+        href="?page=<%= page - 1 %>&search=<%= search || '' %>&department=<%= department || '' %>&jobTitle=<%= jobTitle || '' %>"
+        class="btn"
+      >
+        ◀ Prev
+      </a>
+    <% } %>
+
+    <span class="page-info">
+      Page <%= page %> of <%= totalPages %>
+    </span>
+
+    <% if (page < totalPages) { %>
+      <a
+        href="?page=<%= page + 1 %>&search=<%= search || '' %>&department=<%= department || '' %>&jobTitle=<%= jobTitle || '' %>"
+        class="btn"
+      >
+        Next ▶
+      </a>
+    <% } %>
+  </div>
+<% } %>

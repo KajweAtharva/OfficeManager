@@ -1,0 +1,329 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  padding: 16px 32px;
+  color: white;
+}
+
+header h2 {
+  margin: 0;
+}
+
+nav {
+  margin-top: 8px;
+}
+
+nav a {
+  color: white;
+  margin-right: 15px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+nav a:hover {
+  opacity: 0.8;
+}
+
+/* Main */
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease-in;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th {
+  background: #f1f5f9;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+/* Buttons */
+.btn,
+button {
+  background: #2563eb;
+  color: white;
+  margin-top: 6px;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover,
+button:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* Forms */
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+form div {
+  margin-bottom: 14px;
+}
+
+/* Links */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.department-list {
+  list-style: none;
+  padding: 0;
+}
+
+.department-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.employee-count {
+  margin-left: 8px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.dept-actions a {
+  margin-right: 10px;
+}
+
+.auth-switch {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.department-list {
+  list-style: none;
+  padding: 0;
+}
+
+.department-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.dept-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dept-name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.employee-count {
+  font-size: 13px;
+  color: #555;
+  background: #eef2ff;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.dept-description {
+  margin-top: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.dept-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.link.danger {
+  color: #dc2626;
+}
+
+.department-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dept-left {
+  flex: 1;
+}
+
+.dept-right {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 13px;
+  margin: 5px;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+}
+
+.employee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.department-item:hover {
+  transform: translateY(-1px);
+  transition: 0.2s ease;
+}
+
+.search-bar {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.search-bar input {
+  padding: 6px 10px;
+  width: 240px;
+}
+
+.pagination {
+  margin-top: 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin: 20px;
+}
+
+.search-form input,
+.search-form select {
+  padding: 6px;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-info {
+  font-weight: bold;
+}

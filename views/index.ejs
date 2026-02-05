@@ -1,0 +1,17 @@
+<% if (!currentUser) { %>
+  <h2>Welcome 👋</h2>
+  <p>
+    Please <strong>register</strong> or <strong>login</strong> to manage
+    departments and employees.
+  </p>
+<% } else { %>
+  <h2>Dashboard</h2>
+  <p>
+    You are logged in as <strong><%= currentUser.name %></strong>
+  </p>
+
+  <div class="actions">
+    <a class="btn" href="/departments-ui">Manage Departments</a>
+    <a class="btn" href="/employees-ui">Manage Employees</a>
+  </div>
+<% } %>

@@ -1,0 +1,88 @@
+<h1>Edit Employee</h1>
+
+<form method="POST" action="/employees/<%= employee._id %>?_method=PUT">
+  <div>
+    <label>Name</label><br />
+    <input type="text" name="name" value="<%= employee.name %>" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Email</label><br />
+    <input type="email" name="email" value="<%= employee.email %>" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Job Title</label><br />
+    <input
+      type="text"
+      name="jobTitle"
+      value="<%= employee.jobTitle %>"
+      required
+    />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Department</label><br />
+    <select name="department" required>
+      <% departments.forEach(dept => { %>
+        <option
+          value="<%= dept._id %>"
+          <%= dept._id.equals(employee.department) ? "selected" : "" %>
+        >
+          <%= dept.name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <br />
+
+  <div>
+    <label>Supervisor</label><br />
+    <select name="supervisor">
+      <option value="">None</option>
+      <% employees.forEach(emp => { %>
+        <option
+          value="<%= emp._id %>"
+          <%= employee.supervisor && emp._id.equals(employee.supervisor) ? "selected" : "" %>
+        >
+          <%= emp.name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <br />
+
+  <div>
+    <label>Country</label><br />
+    <input type="text" name="country" value="<%= employee.country %>" />
+  </div>
+
+  <br />
+
+  <div>
+    <label>State</label><br />
+    <input type="text" name="state" value="<%= employee.state %>" />
+  </div>
+
+  <br />
+
+  <div>
+    <label>City</label><br />
+    <input type="text" name="city" value="<%= employee.city %>" />
+  </div>
+
+  <br />
+
+  <button type="submit">Update Employee</button>
+</form>
+
+<br />
+<a href="/employees-ui">← Back to Employees</a>

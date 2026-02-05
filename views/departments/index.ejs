@@ -1,0 +1,50 @@
+<div class="page-header">
+  <h2>Departments</h2>
+
+  <% if (currentUser) { %>
+    <a href="/departments-ui/new" class="btn btn-primary">
+      + Create Department
+    </a>
+  <% } %>
+</div>
+
+<ul class="department-list">
+  <% departments.forEach(dept => { %>
+    <li class="department-item">
+      
+      <div class="dept-main">
+        <div class="dept-header">
+          <h3 class="dept-name">
+            <a href="/departments-ui/<%= dept._id %>/employees">
+              <%= dept.name %>
+            </a>
+          </h3>
+
+          <span class="employee-count">
+            <%= dept.employeesCount %> employees
+          </span>
+        </div>
+
+        <% if (dept.description) { %>
+          <p class="dept-description">
+            <%= dept.description %>
+          </p>
+        <% } %>
+      </div>
+
+      <% if (currentUser) { %>
+        <div class="dept-actions">
+          <a href="/departments-ui/<%= dept._id %>/edit" class="btn btn-sm">Edit</a>
+
+          <form
+            method="POST"
+            action="/departments/<%= dept._id %>?_method=DELETE"
+          >
+            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      <% } %>
+
+    </li>
+  <% }) %>
+</ul>

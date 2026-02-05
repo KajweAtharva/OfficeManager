@@ -1,0 +1,34 @@
+<div class="page-header">
+  <h2>Employees in <%= department.name %></h2>
+
+  <a href="/departments-ui" class="btn">
+    ← Back to Departments
+  </a>
+</div>
+
+<% if (employees.length === 0) { %>
+  <p>No employees found in this department.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Job Title</th>
+        <th>Email</th>
+        <th>Supervisor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% employees.forEach(emp => { %>
+        <tr>
+          <td><%= emp.name %></td>
+          <td><%= emp.jobTitle %></td>
+          <td><%= emp.email %></td>
+          <td>
+            <%= emp.supervisor ? emp.supervisor.name : "—" %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

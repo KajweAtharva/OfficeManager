@@ -1,0 +1,122 @@
+<div class="page-header">
+  <h2>Employees</h2>
+
+  <% if (currentUser) { %>
+    <a href="/employees-ui/new" class="btn btn-primary">
+      + Create Employee
+    </a>
+  <% } %>
+</div>
+
+<!-- 🔍 Search Bar -->
+<form method="GET" action="/employees-ui" class="search-form">
+  <input
+    type="text"
+    name="search"
+    placeholder="Search name or email"
+    value="<%= search || '' %>"
+  />
+
+  <select name="department">
+    <option value="">All Departments</option>
+    <% departments.forEach(dep => { %>
+      <option
+        value="<%= dep._id %>"
+        <%= department == dep._id ? 'selected' : '' %>
+      >
+        <%= dep.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <input
+    type="text"
+    name="jobTitle"
+    placeholder="Job title"
+    value="<%= jobTitle || '' %>"
+  />
+
+  <button type="submit" class="btn">Search</button>
+</form>
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Job Title</th>
+      <th>Department</th>
+      <th>Supervisor</th>
+      <th>Country</th>
+      <th>State</th>
+      <th>City</th>
+      <% if (currentUser) { %>
+        <th>Actions</th>
+      <% } %>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% if (employees.length === 0) { %>
+      <tr>
+        <td colspan="8">No employees found</td>
+      </tr>
+    <% } %>
+
+    <% employees.forEach(emp => { %>
+      <tr>
+        <td><%= emp.name %></td>
+        <td><%= emp.jobTitle %></td>
+        <td><%= emp.department ? emp.department.name : "-" %></td>
+        <td><%= emp.supervisor ? emp.supervisor.name : "-" %></td>
+        <td><%= emp.country || "-" %></td>
+        <td><%= emp.state || "-" %></td>
+        <td><%= emp.city || "-" %></td>
+
+        <% if (currentUser) { %>
+          <td class="actions-cell">
+            <a
+              href="/employees-ui/<%= emp._id %>/edit"
+              class="btn btn-sm"
+            >
+              Edit
+            </a>
+
+            <form
+              method="POST"
+              action="/employees/<%= emp._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this employee?')"
+            >
+              <button type="submit" class="btn btn-sm btn-danger">
+                Delete
+              </button>
+            </form>
+          </td>
+        <% } %>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<!-- 📄 Pagination -->
+<div class="pagination">
+  <% if (page > 1) { %>
+    <a
+      href="/employees-ui?page=<%= page - 1 %>&search=<%= search || '' %>"
+    >
+      ← Previous
+    </a>
+  <% } %>
+
+  <span>Page <%= page %> of <%= totalPages %></span>
+
+  <% if (page < totalPages) { %>
+    <a
+      href="/employees-ui?page=<%= page + 1 %>&search=<%= search || '' %>"
+    >
+      Next →
+    </a>
+  <% } %>
+</div>
+
+<%- include("../partials/pagination") %>
